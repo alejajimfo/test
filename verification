@@ -1,0 +1,470 @@
+<?php
+/**
+ * Script de Verificación de Instalación
+ * Guardar en: C:\xampp\htdocs\zipaquira-turismo\verificar_instalacion.php
+ * 
+ * Ejecutar en navegador: http://localhost/zipaquira-turismo/verificar_instalacion.php
+ */
+
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+
+?>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificación de Instalación - Zipaquirá Turística</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #0066cc, #00509e);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 { font-size: 2rem; margin-bottom: 10px; }
+        .header p { opacity: 0.9; }
+        .content { padding: 30px; }
+        .test-group {
+            margin-bottom: 30px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .test-header {
+            background: #f5f5f5;
+            padding: 15px 20px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #333;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        .test-item {
+            padding: 12px 20px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .test-item:last-child { border-bottom: none; }
+        .test-name { font-weight: 500; color: #555; }
+        .status {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+        }
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .status.warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .alert {
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+        .alert.success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            color: #155724;
+        }
+        .alert.error {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            color: #721c24;
+        }
+        .summary {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        .summary h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .summary-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid #e0e0e0;
+        }
+        .summary-item .number {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .summary-item .label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #0066cc;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background: #0052a3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔍 Verificación de Instalación</h1>
+            <p>Zipaquirá Turística - Diagnóstico del Sistema</p>
+        </div>
+        
+        <div class="content">
+            <?php
+            $errors = 0;
+            $warnings = 0;
+            $success = 0;
+            
+            // TEST 1: PHP Y EXTENSIONES
+            echo '<div class="test-group">';
+            echo '<div class="test-header">📦 1. PHP y Extensiones</div>';
+            
+            // PHP Version
+            $php_version = phpversion();
+            echo '<div class="test-item">';
+            echo '<span class="test-name">Versión de PHP</span>';
+            if (version_compare($php_version, '7.4', '>=')) {
+                echo '<span class="status success">✓ ' . $php_version . '</span>';
+                $success++;
+            } else {
+                echo '<span class="status error">✗ ' . $php_version . ' (Requiere 7.4+)</span>';
+                $errors++;
+            }
+            echo '</div>';
+            
+            // PDO
+            echo '<div class="test-item">';
+            echo '<span class="test-name">Extensión PDO</span>';
+            if (extension_loaded('pdo')) {
+                echo '<span class="status success">✓ Instalada</span>';
+                $success++;
+            } else {
+                echo '<span class="status error">✗ No instalada</span>';
+                $errors++;
+            }
+            echo '</div>';
+            
+            // PDO MySQL
+            echo '<div class="test-item">';
+            echo '<span class="test-name">Extensión PDO MySQL</span>';
+            if (extension_loaded('pdo_mysql')) {
+                echo '<span class="status success">✓ Instalada</span>';
+                $success++;
+            } else {
+                echo '<span class="status error">✗ No instalada</span>';
+                $errors++;
+            }
+            echo '</div>';
+            
+            // JSON
+            echo '<div class="test-item">';
+            echo '<span class="test-name">Extensión JSON</span>';
+            if (extension_loaded('json')) {
+                echo '<span class="status success">✓ Instalada</span>';
+                $success++;
+            } else {
+                echo '<span class="status error">✗ No instalada</span>';
+                $errors++;
+            }
+            echo '</div>';
+            
+            echo '</div>';
+            
+            // TEST 2: ESTRUCTURA DE ARCHIVOS
+            echo '<div class="test-group">';
+            echo '<div class="test-header">📁 2. Estructura de Archivos</div>';
+            
+            $required_files = [
+                'index.html' => 'Archivo principal HTML',
+                'app.js' => 'Aplicación JavaScript',
+                'styles.css' => 'Estilos CSS',
+                '.htaccess' => 'Configuración Apache',
+                'config/database.php' => 'Configuración de BD',
+                'api/usuarios/login.php' => 'Endpoint de login',
+                'api/usuarios/registrar.php' => 'Endpoint de registro',
+                'api/resenas/listar.php' => 'Endpoint de reseñas',
+                'api/test.php' => 'Test de API',
+                'sql/schema.sql' => 'Esquema de BD'
+            ];
+            
+            foreach ($required_files as $file => $description) {
+                echo '<div class="test-item">';
+                echo '<span class="test-name">' . $description . '</span>';
+                if (file_exists($file)) {
+                    echo '<span class="status success">✓ Existe</span>';
+                    $success++;
+                } else {
+                    echo '<span class="status error">✗ No encontrado: ' . $file . '</span>';
+                    $errors++;
+                }
+                echo '</div>';
+            }
+            
+            echo '</div>';
+            
+            // TEST 3: CARPETAS
+            echo '<div class="test-group">';
+            echo '<div class="test-header">📂 3. Carpetas Requeridas</div>';
+            
+            $required_dirs = [
+                'api' => 'Carpeta de API',
+                'api/usuarios' => 'Endpoints de usuarios',
+                'api/resenas' => 'Endpoints de reseñas',
+                'api/uploads' => 'Uploads (debe ser escribible)',
+                'config' => 'Configuración',
+                'sql' => 'Scripts SQL',
+                'logs' => 'Logs (debe ser escribible)'
+            ];
+            
+            foreach ($required_dirs as $dir => $description) {
+                echo '<div class="test-item">';
+                echo '<span class="test-name">' . $description . '</span>';
+                if (is_dir($dir)) {
+                    if (is_writable($dir) && (strpos($dir, 'uploads') !== false || strpos($dir, 'logs') !== false)) {
+                        echo '<span class="status success">✓ Existe y es escribible</span>';
+                        $success++;
+                    } else if (strpos($dir, 'uploads') !== false || strpos($dir, 'logs') !== false) {
+                        echo '<span class="status warning">⚠ Existe pero no es escribible</span>';
+                        $warnings++;
+                    } else {
+                        echo '<span class="status success">✓ Existe</span>';
+                        $success++;
+                    }
+                } else {
+                    echo '<span class="status error">✗ No encontrada: ' . $dir . '</span>';
+                    $errors++;
+                }
+                echo '</div>';
+            }
+            
+            echo '</div>';
+            
+            // TEST 4: CONEXIÓN A BASE DE DATOS
+            echo '<div class="test-group">';
+            echo '<div class="test-header"> 4. Conexión a Base de Datos</div>';
+            
+            $db_connected = false;
+            $db_message = '';
+            $tables_count = 0;
+            $db_tables = [];
+            
+            try {
+                if (file_exists('config/database.php')) {
+                    include_once 'config/database.php';
+                    $database = new Database();
+                    $db = $database->connect();
+
+                    
+                    echo '<div class="test-item">';
+                    echo '<span class="test-name">Conexión a MySQL</span>';
+                   echo '<span class="status success">✓ Conectado</span>';
+                    echo '</div>';
+                    $success++;
+                    $db_connected = true;
+
+                    // Verificar si existe la base de datos
+                    $query = "SELECT DATABASE() as db_name";
+                    $result = $db->query($query);  // <-- AQUÍ estaba tu error
+                    $row = $result->fetch_assoc();
+
+                    echo '<div class="test-item">';
+                    echo '<span class="test-name">Base de datos</span>';
+                    echo '<span class="status success">✓ ' . $row['db_name'] . '</span>';
+                    echo '</div>';
+                    $success++;
+
+                    // Verificar tablas
+                    $query = "SHOW TABLES";
+                    $result = $db->query($query);
+
+                    $db_tables = [];
+                    while ($row = $result->fetch_array()) {
+                        $db_tables[] = $row[0];
+                    }
+
+                    $tables_count = count($db_tables);
+
+                    echo '<div class="test-item">';
+                    echo '<span class="test-name">Tablas en la BD</span>';
+                    if ($tables_count >= 5) {
+                        echo '<span class="status success">✓ ' . $tables_count . ' tablas encontradas</span>';
+                        $success++;
+                    } else if ($tables_count > 0) {
+                        echo '<span class="status warning">⚠ Solo ' . $tables_count . ' tablas (se esperan 5+)</span>';
+                        $warnings++;
+                    } else {
+                        echo '<span class="status error">✗ Sin tablas (importa schema.sql)</span>';
+                        $errors++;
+                    }
+                    echo '</div>';
+                    
+                    // Verificar tabla usuarios
+                    if (in_array('usuarios', $db_tables)) {
+                        $query = "SELECT COUNT(*) as total FROM usuarios";
+                        $stmt = $db->query($query);
+                        $row = $stmt->fetch_assoc();
+
+                        
+                        echo '<div class="test-item">';
+                        echo '<span class="test-name">Usuarios registrados</span>';
+                        echo '<span class="status success">✓ ' . $row['total'] . ' usuarios</span>';
+                        echo '</div>';
+                        $success++;
+                    }
+                    
+                } else {
+                    echo '<div class="test-item">';
+                    echo '<span class="test-name">Archivo de configuración</span>';
+                    echo '<span class="status error">✗ config/database.php no encontrado</span>';
+                    echo '</div>';
+                    $errors++;
+                }
+                
+            } catch(Exception $e) {
+                echo '<div class="test-item">';
+                echo '<span class="test-name">Conexión a MySQL</span>';
+                echo '<span class="status error">✗ Error: ' . htmlspecialchars($e->getMessage()) . '</span>';
+                echo '</div>';
+                $errors++;
+                $db_message = $e->getMessage();
+            }
+            
+            echo '</div>';
+            
+            // RESUMEN FINAL
+            echo '<div class="summary">';
+            echo '<h3>📊 Resumen de Verificación</h3>';
+            echo '<div class="summary-grid">';
+            
+            echo '<div class="summary-item">';
+            echo '<div class="number" style="color: #28a745;">' . $success . '</div>';
+            echo '<div class="label">Pruebas Exitosas</div>';
+            echo '</div>';
+            
+            echo '<div class="summary-item">';
+            echo '<div class="number" style="color: #ffc107;">' . $warnings . '</div>';
+            echo '<div class="label">Advertencias</div>';
+            echo '</div>';
+            
+            echo '<div class="summary-item">';
+            echo '<div class="number" style="color: #dc3545;">' . $errors . '</div>';
+            echo '<div class="label">Errores</div>';
+            echo '</div>';
+            
+            $total = $success + $warnings + $errors;
+            $percentage = $total > 0 ? round(($success / $total) * 100) : 0;
+            
+            echo '<div class="summary-item">';
+            echo '<div class="number" style="color: #0066cc;">' . $percentage . '%</div>';
+            echo '<div class="label">Completado</div>';
+            echo '</div>';
+            
+            echo '</div>';
+            
+            // MENSAJE FINAL
+            if ($errors == 0 && $warnings == 0) {
+                echo '<div class="alert success">';
+                echo '<strong> ¡Perfecto!</strong> La instalación está completa y funcionando correctamente.';
+                echo '<br>Puedes acceder a la aplicación en: <strong>http://localhost/zipaquira-turismo</strong>';
+                echo '</div>';
+            } else if ($errors == 0) {
+                echo '<div class="alert success">';
+                echo '<strong>✓ Instalación funcional</strong> con algunas advertencias menores.';
+                echo '<br>La aplicación debería funcionar correctamente.';
+                echo '</div>';
+            } else {
+                echo '<div class="alert error">';
+                echo '<strong>✗ Se encontraron ' . $errors . ' error(es)</strong> que deben corregirse.';
+                echo '<br><br><strong>Pasos sugeridos:</strong>';
+                
+                if (!$db_connected) {
+                    echo '<br>1. Verifica que MySQL esté corriendo en XAMPP';
+                    echo '<br>2. Importa el archivo sql/schema.sql en phpMyAdmin';
+                    echo '<br>3. Verifica config/database.php (usuario: root, password: vacío)';
+                }
+                
+                if ($errors > 0) {
+                    echo '<br>4. Asegúrate de copiar todos los archivos en las ubicaciones correctas';
+                    echo '<br>5. Verifica los permisos de escritura en carpetas logs/ y api/uploads/';
+                }
+                
+                echo '</div>';
+            }
+            
+            echo '</div>';
+            
+            // INFORMACIÓN ADICIONAL
+            if ($db_connected && count($db_tables) > 0) {
+                echo '<div class="test-group">';
+                echo '<div class="test-header"> Información Adicional</div>';
+                echo '<div class="test-item">';
+                echo '<span class="test-name">Tablas en la base de datos</span>';
+                echo '<span class="status success">' . implode(', ', $db_tables) . '</span>';
+                echo '</div>';
+                echo '</div>';
+            }
+            ?>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="index.html" class="btn">🚀 Ir a la Aplicación</a>
+                <a href="api/test.php" class="btn" style="background: #6c757d;">🧪 Test de API</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
